@@ -1,0 +1,212 @@
+@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap');
+
+:root {
+  --primary: #FF9F1C;
+  --primary-dark: #F48C06;
+  --secondary: #2EC4B6;
+  --secondary-dark: #20A498;
+  --background: #FDFFFC;
+  --text: #011627;
+  --danger: #E71D36;
+  --success: #8CB369;
+  --card-bg: #FFFFFF;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Fredoka', sans-serif;
+  background-color: var(--background);
+  background-image: radial-gradient(circle at 20px 20px, #FF9F1C 2px, transparent 0);
+  background-size: 40px 40px;
+  background-attachment: fixed;
+  color: var(--text);
+  overflow-x: hidden;
+}
+
+h1, h2, h3 {
+  text-align: center;
+  margin-bottom: 20px;
+  color: var(--text);
+  text-shadow: 2px 2px 0px rgba(0,0,0,0.1);
+}
+
+.app-container {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20px;
+}
+
+/* CARDS */
+.cartoon-card {
+  background: var(--card-bg);
+  border: 4px solid var(--text);
+  border-radius: 24px;
+  padding: 30px;
+  box-shadow: 8px 8px 0px var(--text);
+  max-width: 800px;
+  width: 100%;
+  margin: 20px auto;
+}
+
+/* BUTTONS */
+.cartoon-btn {
+  font-family: 'Fredoka', sans-serif;
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: #fff;
+  background-color: var(--primary);
+  border: 4px solid var(--text);
+  border-radius: 50px;
+  padding: 12px 24px;
+  cursor: pointer;
+  box-shadow: 4px 4px 0px var(--text);
+  transition: all 0.1s ease-in-out;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.cartoon-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 6px 6px 0px var(--text);
+  background-color: var(--primary-dark);
+}
+
+.cartoon-btn:active {
+  transform: translateY(4px);
+  box-shadow: 0px 0px 0px var(--text);
+}
+
+.cartoon-btn.secondary {
+  background-color: var(--secondary);
+}
+
+.cartoon-btn.secondary:hover {
+  background-color: var(--secondary-dark);
+}
+
+.cartoon-btn.danger {
+  background-color: var(--danger);
+}
+
+/* INPUTS */
+.cartoon-input {
+  font-family: 'Fredoka', sans-serif;
+  font-size: 1.1rem;
+  width: 100%;
+  padding: 12px 16px;
+  border: 4px solid var(--text);
+  border-radius: 16px;
+  margin-bottom: 16px;
+  box-shadow: 4px 4px 0px rgba(0,0,0,0.1);
+  outline: none;
+  transition: all 0.2s;
+}
+
+.cartoon-input:focus {
+  border-color: var(--primary);
+  box-shadow: 4px 4px 0px var(--primary);
+}
+
+/* CAMERA VIEW */
+.camera-wrapper {
+  position: relative;
+  width: 100%;
+  max-width: 640px;
+  margin: 0 auto;
+  border: 6px solid var(--text);
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow: 8px 8px 0px var(--text);
+  background: #000;
+  aspect-ratio: 4/3;
+}
+
+.camera-wrapper video,
+.camera-wrapper canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.camera-loading {
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.8);
+  font-size: 1.5rem;
+  font-weight: bold;
+  z-index: 10;
+}
+
+/* BUBBLE GREETING */
+.greeting-bubble {
+  position: absolute;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--card-bg);
+  border: 4px solid var(--text);
+  border-radius: 30px;
+  padding: 15px 30px;
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--text);
+  box-shadow: 4px 4px 0px var(--text);
+  z-index: 20;
+  white-space: nowrap;
+  animation: bounce 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.greeting-bubble::after {
+  content: '';
+  position: absolute;
+  top: -15px;
+  left: 50%;
+  transform: translateX(-50%);
+  border-width: 0 15px 15px;
+  border-style: solid;
+  border-color: transparent transparent var(--text);
+  display: block;
+  width: 0;
+}
+
+.greeting-bubble::before {
+  content: '';
+  position: absolute;
+  top: -9px;
+  left: 50%;
+  transform: translateX(-50%);
+  border-width: 0 10px 10px;
+  border-style: solid;
+  border-color: transparent transparent var(--card-bg);
+  display: block;
+  width: 0;
+  z-index: 1;
+}
+
+@keyframes bounce {
+  0% { transform: translate(-50%, 20px) scale(0.8); opacity: 0; }
+  100% { transform: translate(-50%, 0) scale(1); opacity: 1; }
+}
+
+/* UTILS */
+.text-center { text-align: center; }
+.mb-4 { margin-bottom: 1rem; }
+.mt-4 { margin-top: 1rem; }
+.flex-center { display: flex; align-items: center; justify-content: center; }
+.flex-col { flex-direction: column; }
+.gap-4 { gap: 1rem; }
